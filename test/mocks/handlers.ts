@@ -66,6 +66,9 @@ const methods = {
   withBodyArray: ['post', 'put', 'patch', 'delete'].map((method) => {
     return (rest as any)[method](`${HOST}/bodyarray/:id`, getResult)
   }),
+  withBodyString: ['post', 'put', 'patch', 'delete'].map((method) => {
+    return (rest as any)[method](`${HOST}/bodystring`, getResult)
+  }),
   withBodyAndQuery: ['post', 'put', 'patch', 'delete'].map((method) => {
     return (rest as any)[method](`${HOST}/bodyquery/:id`, getResult)
   }),
@@ -108,6 +111,7 @@ export const handlers = [
   ...methods.withQuery,
   ...methods.withBody,
   ...methods.withBodyArray,
+  ...methods.withBodyString,
   ...methods.withBodyAndQuery,
   ...methods.withError,
 ]

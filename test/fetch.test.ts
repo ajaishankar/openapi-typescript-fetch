@@ -82,6 +82,28 @@ describe('fetch', () => {
   })
 
   methods.forEach((method) => {
+    it.each(['foo', '', '"quoted"\\path\n'])(
+      `${method.toUpperCase()} /bodystring (%j)`,
+      async (body) => {
+        const fun = fetcher.path('/bodystring').method(method).create()
+        const captured = { body: '' }
+
+        fetcher.use(async (url, init, next) => {
+          captured.body = init.body as string
+          return next(url, init)
+        })
+
+        const { data } = await fun(body)
+
+        expect(captured.body).toEqual(JSON.stringify(body))
+        expect(data.params).toEqual({})
+        expect(data.query).toEqual({})
+        expect(data.headers).toEqual(headersWithContentType)
+      },
+    )
+  })
+
+  methods.forEach((method) => {
     it(`${method.toUpperCase()} /bodyquery/{id}`, async () => {
       const fun = fetcher
         .path('/bodyquery/{id}')

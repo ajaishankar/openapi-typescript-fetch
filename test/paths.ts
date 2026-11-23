@@ -31,6 +31,13 @@ type BodyArray = {
   responses: { 200: { schema: Data } }
 }
 
+type BodyString = {
+  requestBody: {
+    content: { 'application/json': string }
+  }
+  responses: { 200: { schema: Data } }
+}
+
 type BodyAndQuery = {
   parameters: {
     path: { id: number }
@@ -55,6 +62,12 @@ export type paths = {
     put: BodyArray
     patch: BodyArray
     delete: BodyArray
+  }
+  '/bodystring': {
+    post: BodyString
+    put: BodyString
+    patch: BodyString
+    delete: BodyString
   }
   '/bodyquery/{id}': {
     post: BodyAndQuery
